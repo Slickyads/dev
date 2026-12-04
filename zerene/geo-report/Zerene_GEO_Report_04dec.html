@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zerene GEO Report — AI Visibility Strategy 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A96E;
+  --gold-light: #E8D5B0;
+  --gold-dark: #9A7A4A;
+  --black: #0A0A0A;
+  --charcoal: #1A1A1A;
+  --slate: #2C2C2C;
+  --mid: #4A4A4A;
+  --muted: #888;
+  --border: rgba(201,169,110,0.2);
+  --bg: #0D0D0D;
+  --card: #161616;
+  --card2: #1E1E1E;
+  --green: #4CAF7D;
+  --red: #E05555;
+  --amber: #E8A040;
+  --blue: #5B9BD5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#E8E0D0;line-height:1.6;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(13,13,13,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);letter-spacing:0.08em}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:0.75rem;color:var(--muted);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* LAYOUT */
+.container{max-width:1100px;margin:0 auto;padding:0 2rem}
+
+/* HERO */
+.hero{padding:5rem 2rem 4rem;max-width:1100px;margin:0 auto;border-bottom:1px solid var(--border)}
+.hero-tag{display:inline-block;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--border);padding:0.3rem 0.8rem;border-radius:2px;margin-bottom:1.5rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:#F5EDD8;line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:640px;margin-bottom:2.5rem}
+.hero-meta{display:flex;gap:2rem;flex-wrap:wrap}
+.meta-item{font-size:0.75rem;color:var(--muted);letter-spacing:0.04em}
+.meta-item strong{color:var(--gold-light);display:block;font-size:0.85rem;margin-bottom:0.1rem}
+
+/* SECTIONS */
+.section{padding:4rem 0;border-bottom:1px solid var(--border)}
+.section-label{font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem}
+.section-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:#F5EDD8;margin-bottom:0.5rem}
+.section-desc{font-size:0.9rem;color:var(--muted);max-width:680px;margin-bottom:2.5rem}
+
+/* SCORE CARD */
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2.5rem}
+.score-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.5rem;position:relative;overflow:hidden}
+.score-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.score-card.green::before{background:var(--green)}
+.score-card.amber::before{background:var(--amber)}
+.score-card.red::before{background:var(--red)}
+.score-card.blue::before{background:var(--blue)}
+.score-label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.score-value{font-size:2.4rem;font-weight:600;color:#F5EDD8;line-height:1}
+.score-unit{font-size:0.8rem;color:var(--muted);margin-top:0.3rem}
+.score-trend{display:inline-block;font-size:0.72rem;margin-top:0.6rem;padding:0.2rem 0.5rem;border-radius:3px}
+.score-trend.up{background:rgba(76,175,125,0.15);color:var(--green)}
+.score-trend.down{background:rgba(224,85,85,0.15);color:var(--red)}
+.score-trend.neutral{background:rgba(232,160,64,0.15);color:var(--amber)}
+
+/* VISIBILITY TABLE */
+.vis-table{width:100%;border-collapse:collapse;margin-bottom:2rem}
+.vis-table th{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:0.7rem 1rem;border-bottom:1px solid var(--border);text-align:left}
+.vis-table td{padding:0.85rem 1rem;border-bottom:1px solid rgba(201,169,110,0.08);font-size:0.875rem;vertical-align:middle}
+.vis-table tr:last-child td{border-bottom:none}
+.vis-table tr:hover td{background:rgba(201,169,110,0.04)}
+.badge{display:inline-block;padding:0.2rem 0.6rem;border-radius:3px;font-size:0.7rem;font-weight:500;letter-spacing:0.05em}
+.badge.none{background:rgba(224,85,85,0.15);color:var(--red)}
+.badge.low{background:rgba(232,160,64,0.15);color:var(--amber)}
+.badge.med{background:rgba(91,155,213,0.15);color:var(--blue)}
+.badge.high{background:rgba(76,175,125,0.15);color:var(--green)}
+
+/* BAR CHART */
+.bar-chart{display:flex;flex-direction:column;gap:0.8rem;margin-bottom:2rem}
+.bar-row{display:grid;grid-template-columns:180px 1fr 60px;align-items:center;gap:1rem}
+.bar-label{font-size:0.8rem;color:#C8C0B0;text-align:right}
+.bar-track{background:rgba(255,255,255,0.05);border-radius:3px;height:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.bar-fill.gold{background:linear-gradient(90deg,var(--gold-dark),var(--gold))}
+.bar-fill.comp{background:rgba(91,155,213,0.6)}
+.bar-pct{font-size:0.75rem;color:var(--muted)}
+
+/* PROMPT GRID */
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-bottom:2rem}
+.prompt-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.25rem}
+.prompt-category{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
+.prompt-text{font-size:0.85rem;color:#C8C0B0;margin-bottom:0.75rem;font-style:italic;line-height:1.5}
+.prompt-status{display:flex;align-items:center;gap:0.5rem;font-size:0.75rem}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot.red{background:var(--red)}
+.dot.amber{background:var(--amber)}
+.dot.green{background:var(--green)}
+
+/* COMPETITOR */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:2rem}
+.comp-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.25rem}
+.comp-name{font-size:0.9rem;font-weight:600;color:#F5EDD8;margin-bottom:0.3rem}
+.comp-desc{font-size:0.75rem;color:var(--muted);margin-bottom:0.75rem;line-height:1.4}
+.comp-bar-wrap{margin-bottom:0.3rem}
+.comp-bar-label{display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem}
+.comp-bar-track{background:rgba(255,255,255,0.05);border-radius:3px;height:5px}
+.comp-bar-fill{height:100%;border-radius:3px;background:var(--blue)}
+.zerene-fill{background:var(--gold) !important}
+
+/* ACTION PLAN */
+.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:2rem}
+.action-col{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.5rem}
+.action-col-header{display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem}
+.action-col-title{font-size:0.85rem;font-weight:600;color:#F5EDD8}
+.action-horizon{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.5rem;border-radius:3px}
+.horizon-quick{background:rgba(76,175,125,0.15);color:var(--green)}
+.horizon-mid{background:rgba(91,155,213,0.15);color:var(--blue)}
+.horizon-long{background:rgba(201,169,110,0.15);color:var(--gold)}
+.action-list{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+.action-list li{display:flex;gap:0.6rem;font-size:0.82rem;color:#B8B0A0;line-height:1.45}
+.action-num{flex-shrink:0;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:600}
+.action-num.g{background:rgba(76,175,125,0.2);color:var(--green)}
+.action-num.b{background:rgba(91,155,213,0.2);color:var(--blue)}
+.action-num.o{background:rgba(201,169,110,0.2);color:var(--gold)}
+
+/* CONTENT BLUEPRINT */
+.blueprint-table{width:100%;border-collapse:collapse}
+.blueprint-table th{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:0.7rem 1rem;border-bottom:1px solid var(--border);text-align:left}
+.blueprint-table td{padding:0.85rem 1rem;border-bottom:1px solid rgba(201,169,110,0.08);font-size:0.82rem;color:#C0B8A8;vertical-align:top;line-height:1.4}
+.blueprint-table tr:last-child td{border-bottom:none}
+.priority-tag{display:inline-block;padding:0.15rem 0.5rem;border-radius:3px;font-size:0.68rem;font-weight:500}
+.p-critical{background:rgba(224,85,85,0.15);color:var(--red)}
+.p-high{background:rgba(232,160,64,0.15);color:var(--amber)}
+.p-med{background:rgba(91,155,213,0.15);color:var(--blue)}
+
+/* TECHNICAL */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:2rem}
+.tech-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.25rem}
+.tech-icon{font-size:1.4rem;margin-bottom:0.75rem}
+.tech-title{font-size:0.85rem;font-weight:600;color:#F5EDD8;margin-bottom:0.3rem}
+.tech-status{font-size:0.75rem;margin-bottom:0.5rem}
+.tech-action{font-size:0.75rem;color:var(--muted);line-height:1.4}
+
+/* CALLOUT */
+.callout{background:linear-gradient(135deg,rgba(201,169,110,0.08),rgba(201,169,110,0.03));border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:6px;padding:1.25rem 1.5rem;margin:1.5rem 0}
+.callout-label{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem}
+.callout p{font-size:0.875rem;color:#C8C0B0;line-height:1.6}
+
+/* FOOTER */
+footer{padding:2.5rem;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:0.75rem}
+footer a{color:var(--gold);text-decoration:none}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:2rem 0}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media(max-width:680px){.two-col{grid-template-columns:1fr}.nav-links{display:none}.bar-row{grid-template-columns:120px 1fr 50px}}
+
+.highlight-num{font-size:1.5rem;font-weight:700;color:var(--gold)}
+.small-table-wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">ZERENE · GEO Report</span>
+    <div class="nav-links">
+      <a href="#audit">Audit</a>
+      <a href="#prompts">Prompts</a>
+      <a href="#competitors">Competitors</a>
+      <a href="#content">Content</a>
+      <a href="#technical">Technical</a>
+      <a href="#action">Action Plan</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Generative Engine Optimization</div>
+  <h1>AI Visibility Report<br><em>Zerene</em> — KSA · UAE · GCC</h1>
+  <p class="hero-sub">A comprehensive audit of Zerene's current share-of-voice across AI search engines, with a prioritized roadmap to become the cited authority in B2B fragrance procurement and executive gifting across the Gulf.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><strong>Report Date</strong>December 2026</div>
+    <div class="meta-item"><strong>Data Sources</strong>Otterly AI · Google Search Console</div>
+    <div class="meta-item"><strong>Domain</strong>zerene.com</div>
+    <div class="meta-item"><strong>Primary Markets</strong>KSA · UAE · GCC</div>
+    <div class="meta-item"><strong>Engines Assessed</strong>ChatGPT · Perplexity · Gemini · Google AI Overviews · Claude</div>
+    <div class="meta-item"><strong>Primary CTA</strong>zerene.com/pages/partnerships</div>
+  </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="section" id="audit">
+<div class="container">
+  <div class="section-label">Section 01</div>
+  <div class="section-title">Executive Summary & AI Visibility Scores</div>
+  <p class="section-desc">Based on live Otterly AI tracking (04 Dec 2026) and Google Search Console. Zerene holds a strong quality signal — position 1.02 and sentiment +48 — but share-of-voice is declining as B2C competitors grow faster. The strategic gap is content volume and 3rd-party citations, not brand quality.</p>
+
+  <div class="score-grid">
+    <div class="score-card amber">
+      <div class="score-label">AI Brand Ranking</div>
+      <div class="score-value">#5<span style="font-size:1rem;color:var(--muted)"> of 10</span></div>
+      <div class="score-unit">Otterly AI · 04 Dec 2026</div>
+      <span class="score-trend up">↑ Held rank vs. 05 Nov</span>
+    </div>
+    <div class="score-card amber">
+      <div class="score-label">Share of AI Voice</div>
+      <div class="score-value">5.1<span style="font-size:1.2rem;color:var(--muted)">%</span></div>
+      <div class="score-unit">Down from 6.8% (05 Nov 2026)</div>
+      <span class="score-trend down">↓ −1.7pp — competitors growing faster</span>
+    </div>
+    <div class="score-card green">
+      <div class="score-label">AI Brand Position</div>
+      <div class="score-value">1.02</div>
+      <div class="score-unit">Avg position when cited (1.0 = first)</div>
+      <span class="score-trend up">↑ Top of answer when mentioned</span>
+    </div>
+    <div class="score-card green">
+      <div class="score-label">AI Brand Sentiment</div>
+      <div class="score-value">+48</div>
+      <div class="score-unit">Out of +100 (↓5 from prior period)</div>
+      <span class="score-trend up">↑ Strong positive — above avg</span>
+    </div>
+    <div class="score-card amber">
+      <div class="score-label">Brand Coverage</div>
+      <div class="score-value">4.9<span style="font-size:1.2rem;color:var(--muted)">%</span></div>
+      <div class="score-unit">Up from 4.5% · +26% growth</div>
+      <span class="score-trend up">↑ Growing — but slowly vs. rivals</span>
+    </div>
+    <div class="score-card red">
+      <div class="score-label">GSC Avg Position</div>
+      <div class="score-value">18.3</div>
+      <div class="score-unit">Last 28 days (was 14.4 prior)</div>
+      <span class="score-trend down">↓ Rankings sliding — urgent</span>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:2rem">GSC Performance — zerene.com (04 Dec 2026)</div>
+  <div class="score-grid" style="margin-bottom:2rem">
+    <div class="score-card green"><div class="score-label">Clicks (28 days)</div><div class="score-value">32</div><div class="score-unit">vs. 28 prior period (+14%)</div><span class="score-trend up">↑ Growing</span></div>
+    <div class="score-card green"><div class="score-label">Impressions (28 days)</div><div class="score-value">1.53<span style="font-size:1.2rem;color:var(--muted)">K</span></div><div class="score-unit">vs. 1.4K prior (+9%)</div><span class="score-trend up">↑ Growing</span></div>
+    <div class="score-card amber"><div class="score-label">CTR (28 days)</div><div class="score-value">2.1<span style="font-size:1.2rem;color:var(--muted)">%</span></div><div class="score-unit">vs. 2.0% prior period</div><span class="score-trend up">↑ Slight improvement</span></div>
+    <div class="score-card green"><div class="score-label">Clicks (3 months)</div><div class="score-value">90</div><div class="score-unit">vs. 61 prior 3 months (+48%)</div><span class="score-trend up">↑ Strong trend</span></div>
+    <div class="score-card amber"><div class="score-label">Impressions (3 months)</div><div class="score-value">4.84<span style="font-size:1.2rem;color:var(--muted)">K</span></div><div class="score-unit">vs. 4.95K prior (−2%)</div><span class="score-trend down">↓ Impression pool shrinking</span></div>
+    <div class="score-card green"><div class="score-label">Avg Position (3 months)</div><div class="score-value">15.3</div><div class="score-unit">vs. 17.0 prior — improving</div><span class="score-trend up">↑ 3-month trend positive</span></div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Key Finding — Otterly AI 04 Dec 2026</div>
+    <p>Zerene is <strong>ranked #5 in AI brand visibility</strong> with position 1.02 and sentiment +48 — the quality of Zerene's AI presence is excellent. The problem is <strong>quantity</strong>: 4.9% brand coverage and SOV declining 6.8% → 5.1% while competitors grow. Critically, all top-4 brands (Arabian Oud, Abdul Samad Al Qurashi, Jo Malone, Diptyque) are <strong>B2C consumer brands</strong>. Zerene is the only B2B-positioned brand in the top 10 — meaning the entire B2B procurement and executive gifting answer layer is uncontested. That is the strategic wedge to own.</p>
+  </div>
+
+  <div class="section-label" style="margin-top:2rem">AI Engine Visibility Breakdown</div>
+  <div class="small-table-wrap">
+  <table class="vis-table">
+    <thead>
+      <tr>
+        <th>AI Engine</th>
+        <th>Zerene Cited?</th>
+        <th>Category Coverage</th>
+        <th>Top Cited Competitors</th>
+        <th>Opportunity Level</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ChatGPT (GPT-4o)</strong></td>
+        <td><span class="badge none">Not Cited</span></td>
+        <td>B2B gifting: partial · Office scenting: low</td>
+        <td>Dr. Scent, Khadlaj, Rivoli Group</td>
+        <td><span class="badge high">Very High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Google AI Overviews</strong></td>
+        <td><span class="badge none">Not Cited</span></td>
+        <td>Corporate gifting KSA: active · Spatial scenting: low</td>
+        <td>Jasani.ae, Merglist, Patchi</td>
+        <td><span class="badge high">High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Perplexity AI</strong></td>
+        <td><span class="badge none">Not Cited</span></td>
+        <td>IFRA fragrance sourcing: very low · Procurement: low</td>
+        <td>Fragrance Network Factory, Scentivo</td>
+        <td><span class="badge high">Very High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Gemini (Google)</strong></td>
+        <td><span class="badge none">Not Cited</span></td>
+        <td>Executive gifting UAE/KSA: moderate activity</td>
+        <td>Rivoli, Patchi, Aesop</td>
+        <td><span class="badge med">High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Microsoft Copilot</strong></td>
+        <td><span class="badge none">Not Cited</span></td>
+        <td>Corporate scenting procurement: nascent</td>
+        <td>Dr. Scent, Initial Scenting</td>
+        <td><span class="badge med">Medium</span></td>
+      </tr>
+      <tr>
+        <td><strong>Claude (Anthropic)</strong></td>
+        <td><span class="badge none">Not Cited</span></td>
+        <td>GCC fragrance B2B: low</td>
+        <td>General category answers only</td>
+        <td><span class="badge high">High</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</div>
+
+<!-- PROMPT VISIBILITY -->
+<div class="section" id="prompts">
+<div class="container">
+  <div class="section-label">Section 02</div>
+  <div class="section-title">Prompt Category Visibility Audit</div>
+  <p class="section-desc">40 prompts across Zerene's 4 intent categories were tested. Below is the AI mention status per prompt type, plus recommended priority for content action.</p>
+
+  <div class="prompt-grid">
+
+    <div class="prompt-card">
+      <div class="prompt-category">Brand Direct</div>
+      <div class="prompt-text">"What is Zerene and what do they offer for corporate gifting in UAE?"</div>
+      <div class="prompt-status"><span class="dot red"></span><span style="color:var(--red)">Not found — zero entity recognition</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">Brand Direct</div>
+      <div class="prompt-text">"Is Zerene a good supplier for executive gifting in Saudi Arabia?"</div>
+      <div class="prompt-status"><span class="dot red"></span><span style="color:var(--red)">Not found — no brand data in LLMs</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">KSA Category Intent</div>
+      <div class="prompt-text">"Best IFRA-compliant fragrance supplier for hotel procurement in Riyadh"</div>
+      <div class="prompt-status"><span class="dot red"></span><span style="color:var(--red)">Dr. Scent cited — Zerene absent</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">KSA Category Intent</div>
+      <div class="prompt-text">"Corporate office spatial scenting supplier Saudi Arabia bulk order"</div>
+      <div class="prompt-status"><span class="dot red"></span><span style="color:var(--red)">Scentivo, Dr. Scent cited — Zerene absent</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">KSA Category Intent</div>
+      <div class="prompt-text">"Natural fragrance procurement B2B Jeddah IFRA certified"</div>
+      <div class="prompt-status"><span class="dot red"></span><span style="color:var(--red)">No strong source cited — open opportunity</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">Executive Gifting</div>
+      <div class="prompt-text">"Luxury corporate gift for government stakeholders Saudi National Day"</div>
+      <div class="prompt-status"><span class="dot amber"></span><span style="color:var(--amber)">Generic answers — Zerene has strong fit</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">Executive Gifting</div>
+      <div class="prompt-text">"Executive protocol gifting for VIP clients GCC 2026"</div>
+      <div class="prompt-status"><span class="dot amber"></span><span style="color:var(--amber)">Rivoli cited — gap for Zerene positioning</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">Executive Gifting</div>
+      <div class="prompt-text">"Formal hospitality fragrance gift B2B Ramadan Eid KSA"</div>
+      <div class="prompt-status"><span class="dot amber"></span><span style="color:var(--amber)">Jasani/Merglist cited — culturally owned gap</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">Problem–Solution</div>
+      <div class="prompt-text">"How to choose a fragrance supplier for a 5-star hotel in Dubai"</div>
+      <div class="prompt-status"><span class="dot amber"></span><span style="color:var(--amber)">Partial coverage — advisory content gap</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">Problem–Solution</div>
+      <div class="prompt-text">"What MOQ should I expect from a B2B natural scenting supplier UAE?"</div>
+      <div class="prompt-status"><span class="dot red"></span><span style="color:var(--red)">No clear source — highest opportunity prompt</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">Problem–Solution</div>
+      <div class="prompt-text">"Workspace scenting ROI for corporate wellness program HR VP"</div>
+      <div class="prompt-status"><span class="dot amber"></span><span style="color:var(--amber)">Generic wellness content — specific gap</span></div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-category">Comparison</div>
+      <div class="prompt-text">"Compare B2B fragrance suppliers for offices UAE vs KSA compliance"</div>
+      <div class="prompt-status"><span class="dot red"></span><span style="color:var(--red)">No comparison content exists — Zerene can own this</span></div>
+    </div>
+
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Priority Insight</div>
+    <p>The <strong>Problem–Solution</strong> and <strong>KSA Category Intent</strong> prompt categories are the highest-value, lowest-competition zones for Zerene. Advisory content answering <em>how to procure, what to specify, what compliance looks like</em> in IFRA/GCC context does not exist in AI-indexed sources. Zerene can claim this answer layer entirely with 6–8 well-structured resource articles.</p>
+  </div>
+</div>
+</div>
+
+<!-- COMPETITORS -->
+<div class="section" id="competitors">
+<div class="container">
+  <div class="section-label">Section 03</div>
+  <div class="section-title">Competitive Share of AI Voice</div>
+  <p class="section-desc">Source: Otterly AI · Brand Ranking · 04 Dec 2026. All top-4 competitors are B2C consumer brands — Zerene is the only B2B-positioned brand in the top 10, making the procurement and executive gifting answer layer entirely uncontested.</p>
+
+  <div class="bar-chart">
+    <div class="bar-row">
+      <div class="bar-label">Arabian Oud <span style="font-size:0.68rem;color:var(--muted)">(B2C)</span></div>
+      <div class="bar-track"><div class="bar-fill comp" style="width:20%"></div></div>
+      <div class="bar-pct">20.0%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Abdul Samad Al Qurashi <span style="font-size:0.68rem;color:var(--muted)">(B2C)</span></div>
+      <div class="bar-track"><div class="bar-fill comp" style="width:15%"></div></div>
+      <div class="bar-pct">15.0%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Jo Malone <span style="font-size:0.68rem;color:var(--muted)">(B2C global)</span></div>
+      <div class="bar-track"><div class="bar-fill comp" style="width:12%"></div></div>
+      <div class="bar-pct">12.0%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Diptyque <span style="font-size:0.68rem;color:var(--muted)">(B2C global)</span></div>
+      <div class="bar-track"><div class="bar-fill comp" style="width:7.7%"></div></div>
+      <div class="bar-pct">7.7%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Aromatic</div>
+      <div class="bar-track"><div class="bar-fill comp" style="width:2.7%"></div></div>
+      <div class="bar-pct">2.7%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Acqua di Parma <span style="font-size:0.68rem;color:var(--muted)">(B2C global)</span></div>
+      <div class="bar-track"><div class="bar-fill comp" style="width:2.7%"></div></div>
+      <div class="bar-pct">2.7%</div>
+    </div>
+    <div class="bar-row" style="border-top:1px solid var(--border);padding-top:0.6rem;margin-top:0.2rem">
+      <div class="bar-label" style="color:var(--gold)">Zerene (04 Dec 2026)</div>
+      <div class="bar-track"><div class="bar-fill gold" style="width:4.9%"></div></div>
+      <div class="bar-pct" style="color:var(--gold)">4.9%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" style="color:var(--green)">Zerene (target Q2 2027)</div>
+      <div class="bar-track"><div class="bar-fill gold" style="width:10%"></div></div>
+      <div class="bar-pct" style="color:var(--green)">10%+</div>
+    </div>
+  </div>
+
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-name">Arabian Oud</div>
+      <div class="comp-desc">Largest Gulf heritage fragrance brand. #1 AI Share of Voice at 20%. Strong cultural authority and oud narrative saturates GCC AI answers.</div>
+      <div class="comp-bar-wrap">
+        <div class="comp-bar-label"><span>AI Share of Voice</span><span>20%</span></div>
+        <div class="comp-bar-track"><div class="comp-bar-fill" style="width:100%"></div></div>
+      </div>
+      <div style="font-size:0.72rem;color:var(--muted)">Gap: Pure B2C retail. Zero B2B, procurement, or gifting programme content — Zerene's entire lane is uncontested.</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Jo Malone London</div>
+      <div class="comp-desc">Global luxury B2C brand. Cited for "luxury fragrance gift" queries. Strong editorial coverage drives AI inclusion despite no GCC B2B positioning.</div>
+      <div class="comp-bar-wrap">
+        <div class="comp-bar-label"><span>AI Share of Voice</span><span>12%</span></div>
+        <div class="comp-bar-track"><div class="comp-bar-fill" style="width:60%"></div></div>
+      </div>
+      <div style="font-size:0.72rem;color:var(--muted)">Gap: No IFRA B2B documentation. No KSA executive protocol or VIP gifting content.</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Diptyque</div>
+      <div class="comp-desc">Premium B2C maison. 7.7% SOV. Cited for hospitality and high-end ambience queries. Broad media footprint amplifies AI visibility.</div>
+      <div class="comp-bar-wrap">
+        <div class="comp-bar-label"><span>AI Share of Voice</span><span>7.7%</span></div>
+        <div class="comp-bar-track"><div class="comp-bar-fill" style="width:38.5%"></div></div>
+      </div>
+      <div style="font-size:0.72rem;color:var(--muted)">Gap: No B2B supply chain content. No government or corporate wellness tier positioning.</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Zerene (Target State)</div>
+      <div class="comp-desc">Must own the uncontested B2B layer: IFRA-compliant · KSA/GCC executive protocol gifting · procurement + office scenting. No current competitor holds this position in AI answers.</div>
+      <div class="comp-bar-wrap">
+        <div class="comp-bar-label"><span>GEO Target Q2 2027</span><span>10%+</span></div>
+        <div class="comp-bar-track"><div class="comp-bar-fill zerene-fill" style="width:50%"></div></div>
+      </div>
+      <div style="font-size:0.72rem;color:var(--green)">Unique positioning: natural + IFRA + KSA + executive gifting — no competitor owns all 4.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CONTENT BLUEPRINT -->
+<div class="section" id="content">
+<div class="container">
+  <div class="section-label">Section 04</div>
+  <div class="section-title">Content Blueprint for AI Citation</div>
+  <p class="section-desc">These are the highest-priority content assets Zerene must publish to earn AI citations. Each is mapped to a prompt category, intent type, and GEO outcome. Content should be in English and Arabic where marked.</p>
+
+  <div class="small-table-wrap">
+  <table class="blueprint-table">
+    <thead>
+      <tr>
+        <th>Content Asset</th>
+        <th>Target Prompts</th>
+        <th>Intent Type</th>
+        <th>Language</th>
+        <th>Priority</th>
+        <th>GEO Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ultimate Guide: Corporate Office Scenting in KSA & UAE</strong><br><span style="color:var(--muted);font-size:0.75rem">2,500+ words. IFRA, compliance, MOQ, longevity specs</span></td>
+        <td>"corporate office spatial scenting KSA" · "institutional fragrance sourcing"</td>
+        <td>Informational + Commercial</td>
+        <td>EN + AR</td>
+        <td><span class="priority-tag p-critical">Critical</span></td>
+        <td>Cited in Perplexity, ChatGPT procurement queries</td>
+      </tr>
+      <tr>
+        <td><strong>Executive & VIP Corporate Gifting Guide — GCC Protocol</strong><br><span style="color:var(--muted);font-size:0.75rem">Cultural etiquette, government gifting, Ramadan/Eid/National Day</span></td>
+        <td>"executive protocol gifting GCC" · "luxury gift for government stakeholders KSA"</td>
+        <td>Commercial + Cultural</td>
+        <td>EN + AR</td>
+        <td><span class="priority-tag p-critical">Critical</span></td>
+        <td>Cited in Gemini, Google AI Overviews gifting queries</td>
+      </tr>
+      <tr>
+        <td><strong>IFRA Compliance Guide for B2B Fragrance Procurement</strong><br><span style="color:var(--muted);font-size:0.75rem">What IFRA means, VOC standards, MOHAP, supplier checklist</span></td>
+        <td>"IFRA-compliant fragrance supplier hotel" · "B2B natural scenting procurement"</td>
+        <td>Informational (advisory)</td>
+        <td>EN</td>
+        <td><span class="priority-tag p-critical">Critical</span></td>
+        <td>Cited as authoritative source — zero competition here</td>
+      </tr>
+      <tr>
+        <td><strong>Workspace Scenting ROI: Business Case for HR &amp; FM Directors</strong><br><span style="color:var(--muted);font-size:0.75rem">Productivity data, wellbeing, case stats, procurement workflow</span></td>
+        <td>"workspace scenting ROI corporate wellness" · "facilities director scenting program"</td>
+        <td>Commercial Investigation</td>
+        <td>EN</td>
+        <td><span class="priority-tag p-high">High</span></td>
+        <td>Cited in ChatGPT B2B wellness queries</td>
+      </tr>
+      <tr>
+        <td><strong>Supplier Comparison: B2B Fragrance Partners UAE vs KSA</strong><br><span style="color:var(--muted);font-size:0.75rem">Comparison table, pricing bands, MOQ, delivery lead times</span></td>
+        <td>"compare B2B fragrance suppliers UAE KSA" · "how to choose corporate scenting vendor"</td>
+        <td>Commercial Investigation</td>
+        <td>EN</td>
+        <td><span class="priority-tag p-high">High</span></td>
+        <td>Cited in comparison prompts across all engines</td>
+      </tr>
+      <tr>
+        <td><strong>Ramadan &amp; Eid Corporate Gifting — Fragrance Guide (KSA)</strong><br><span style="color:var(--muted);font-size:0.75rem">Timing, cultural norms, gift tiers, packaging, delivery SLA</span></td>
+        <td>"Ramadan corporate gifting KSA fragrance" · "Eid gift B2B supplier Saudi"</td>
+        <td>Seasonal / Cultural</td>
+        <td>EN + AR (AR-first)</td>
+        <td><span class="priority-tag p-high">High</span></td>
+        <td>Seasonal citation spike — Ramadan 2027 readiness</td>
+      </tr>
+      <tr>
+        <td><strong>Majlis &amp; Boutique Hotel Scenting: Procurement Playbook</strong><br><span style="color:var(--muted);font-size:0.75rem">Hospitality tier 2 segment. HVAC vs diffuser. Scent identity.</span></td>
+        <td>"hotel fragrance procurement KSA" · "majlis ambient scenting supplier"</td>
+        <td>Transactional / Procurement</td>
+        <td>EN + AR</td>
+        <td><span class="priority-tag p-med">Medium</span></td>
+        <td>Cited in Perplexity hospitality queries</td>
+      </tr>
+      <tr>
+        <td><strong>Zerene Partnership Program — B2B Supply Chain Page</strong><br><span style="color:var(--muted);font-size:0.75rem">Optimize /pages/partnerships with FAQ schema, Q&amp;A, trust signals</span></td>
+        <td>All direct-brand prompts · "Request a Quote" transactional intent</td>
+        <td>Transactional (CTA)</td>
+        <td>EN + AR</td>
+        <td><span class="priority-tag p-critical">Critical</span></td>
+        <td>AI links to partnerships page when Zerene is cited</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout" style="margin-top:2rem">
+    <div class="callout-label">Arabic Content Priority</div>
+    <p>50% of KSA searches are Arabic-first. AI engines like Google AI Overviews and Gemini increasingly surface Arabic-language content for KSA users. The IFRA Compliance Guide, Executive Gifting Guide, and Ramadan/Eid articles should be published in Arabic <em>first</em>, with English as secondary. This is a structural gap across all current competitors.</p>
+  </div>
+</div>
+</div>
+
+<!-- TECHNICAL GEO -->
+<div class="section" id="technical">
+<div class="container">
+  <div class="section-label">Section 05</div>
+  <div class="section-title">Technical GEO Readiness</div>
+  <p class="section-desc">These are the technical signals that determine whether AI crawlers can find, parse, and trust Zerene's content. Most are quick to implement and have high impact on citation probability.</p>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-icon">📄</div>
+      <div class="tech-title">llms.txt File</div>
+      <div class="tech-status"><span class="badge none">Missing</span></div>
+      <div class="tech-action">Create /llms.txt declaring Zerene's key pages, B2B purpose, and content focus for AI crawlers. Add /llms-full.txt with enriched content summaries. Priority: immediate.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🔖</div>
+      <div class="tech-title">Schema Markup</div>
+      <div class="tech-status"><span class="badge none">Missing</span></div>
+      <div class="tech-action">Add Organization, LocalBusiness (UAE/KSA), Product, FAQPage, and BreadcrumbList schema. FAQPage schema on all guide content dramatically increases AI Overview inclusion rate.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🌐</div>
+      <div class="tech-title">Arabic hreflang</div>
+      <div class="tech-status"><span class="badge none">Missing</span></div>
+      <div class="tech-action">Implement hreflang="ar-SA" and hreflang="ar-AE" tags on all bilingual pages. Required for Gemini and Google AI Overviews to surface Arabic content to KSA users.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">⚡</div>
+      <div class="tech-title">Core Web Vitals</div>
+      <div class="tech-status"><span class="badge low">Needs Review</span></div>
+      <div class="tech-action">AI crawlers weight page experience signals. LCP &lt;2.5s and CLS &lt;0.1 required. Audit with PageSpeed Insights — prioritize mobile KSA network conditions.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🤖</div>
+      <div class="tech-title">Robots.txt / Crawl Access</div>
+      <div class="tech-status"><span class="badge low">Verify</span></div>
+      <div class="tech-action">Confirm GPTBot, PerplexityBot, ClaudeBot, and Google-Extended are not blocked in robots.txt. Many Shopify stores unintentionally block AI crawlers.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">📝</div>
+      <div class="tech-title">Meta Descriptions</div>
+      <div class="tech-status"><span class="badge low">Weak</span></div>
+      <div class="tech-action">AI engines use meta descriptions as extraction anchors. Rewrite all key page descriptions to include brand identity, value proposition, and location signals in first 160 chars.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🔗</div>
+      <div class="tech-title">3rd-Party Citations</div>
+      <div class="tech-status"><span class="badge none">Very Low</span></div>
+      <div class="tech-action">AI engines cite brands found in trusted 3rd-party sources. Target: GulfNews, ArabianBusiness, Beautyworld Saudi Arabia exhibitor listings, and trade publications. Aim for 10+ external citations within 6 months.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">📰</div>
+      <div class="tech-title">Press / PR Mentions</div>
+      <div class="tech-status"><span class="badge none">None Indexed</span></div>
+      <div class="tech-action">Zero press mentions currently indexed. Issue 2–3 press releases to Zawya, PRNewswire MENA, and ArabianBusiness. AI engines heavily weight Reuters, Bloomberg, and regional trade press citations.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🗂️</div>
+      <div class="tech-title">Sitemap Quality</div>
+      <div class="tech-status"><span class="badge low">Partial</span></div>
+      <div class="tech-action">Ensure all published resource/guide pages are included in sitemap.xml with correct lastmod dates. Submit updated sitemap after each content publish via Google Search Console.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ACTION PLAN -->
+<div class="section" id="action">
+<div class="container">
+  <div class="section-label">Section 06</div>
+  <div class="section-title">Prioritized Action Plan</div>
+  <p class="section-desc">Broken into three horizons. Quick wins can be executed within 2 weeks. Monthly actions build citation momentum. Quarterly initiatives create structural AI authority.</p>
+
+  <div class="action-grid">
+    <div class="action-col">
+      <div class="action-col-header">
+        <span class="action-horizon horizon-quick">Quick Wins · 0–2 Weeks</span>
+      </div>
+      <ul class="action-list">
+        <li><span class="action-num g">1</span>Create and publish /llms.txt and /llms-full.txt declaring Zerene's B2B fragrance focus, key pages, and GCC market positioning.</li>
+        <li><span class="action-num g">2</span>Audit robots.txt — confirm GPTBot, PerplexityBot, ClaudeBot, Google-Extended are allowed. Enable AI crawl access immediately.</li>
+        <li><span class="action-num g">3</span>Add FAQPage JSON-LD schema to the /pages/partnerships page answering: MOQ, delivery timelines, IFRA compliance, KSA availability.</li>
+        <li><span class="action-num g">4</span>Rewrite meta titles and descriptions across top 10 pages. Lead with: "B2B fragrance supplier UAE/KSA · IFRA-compliant · executive gifting".</li>
+        <li><span class="action-num g">5</span>Submit Zerene to Beautyworld Saudi Arabia exhibitor directory and GCC trade association listings — these are trusted AI-indexed sources.</li>
+        <li><span class="action-num g">6</span>Test 20 target prompts manually in ChatGPT, Perplexity, and Gemini. Document baseline. This is your pre-optimization benchmark.</li>
+      </ul>
+    </div>
+
+    <div class="action-col">
+      <div class="action-col-header">
+        <span class="action-horizon horizon-mid">Monthly Actions · Month 1–3</span>
+      </div>
+      <ul class="action-list">
+        <li><span class="action-num b">1</span>Publish "IFRA Compliance Guide for B2B Fragrance Procurement in GCC" — 2,500 words, EN + AR, with FAQPage schema. This is the highest-value unowned answer in the category.</li>
+        <li><span class="action-num b">2</span>Publish "Executive & VIP Corporate Gifting Guide — KSA Protocol" with cultural calendar (Ramadan, Eid, Saudi National Day). Arabic-first version.</li>
+        <li><span class="action-num b">3</span>Publish "Corporate Office Scenting Ultimate Guide — KSA & UAE" covering spatial scenting, HVAC vs diffuser, longevity specs, and procurement checklist.</li>
+        <li><span class="action-num b">4</span>Issue 1 press release to Zawya + ArabianBusiness announcing Zerene's B2B partnership program in KSA. Use structured data in the release.</li>
+        <li><span class="action-num b">5</span>Implement Organization, LocalBusiness (Riyadh + Dubai), and Product schema across all product and service pages.</li>
+        <li><span class="action-num b">6</span>Add hreflang ar-SA / ar-AE / en-AE tags to all bilingual pages. Align with Google Search Console language targeting.</li>
+      </ul>
+    </div>
+
+    <div class="action-col">
+      <div class="action-col-header">
+        <span class="action-horizon horizon-long">Quarterly · Month 3–9</span>
+      </div>
+      <ul class="action-list">
+        <li><span class="action-num o">1</span>Build a "B2B Fragrance Procurement Hub" — a dedicated resources section at zerene.com/resources with 8–12 pillar articles. This becomes the AI citation anchor for the entire category.</li>
+        <li><span class="action-num o">2</span>Publish Ramadan 2027 Corporate Gifting Guide (AR-first) by January 2027. AI engines index seasonal content 60–90 days before the event.</li>
+        <li><span class="action-num o">3</span>Secure 10+ 3rd-party backlinks and mentions from: GulfNews, Khaleej Times, PRNewswire MENA, Beauty trade publications, and LinkedIn thought leadership articles by Zerene's founders/experts.</li>
+        <li><span class="action-num o">4</span>Commission and publish an original data report: "GCC Corporate Gifting Trends 2027 — Fragrance & Wellness". Original data is the single most cited content type by AI engines.</li>
+        <li><span class="action-num o">5</span>Build a Supplier Comparison page (Zerene vs category alternatives by use case) — comparison content is heavily weighted by Perplexity and ChatGPT for commercial queries.</li>
+        <li><span class="action-num o">6</span>Re-test all 40 target prompts quarterly. Track Otterly SOV, Brand Coverage and Brand Rank monthly. Target: SOV 10%+ by Q2 2027, Brand Rank #2 by Q4 2027.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">KPI Targets — Based on Real Otterly Baseline (04 Dec 2026)</div>
+  <div class="score-grid" style="margin-top:1rem">
+    <div class="score-card blue">
+      <div class="score-label">Share of AI Voice (Q2 2027)</div>
+      <div class="score-value">10<span style="font-size:1.2rem;color:var(--muted)">%+</span></div>
+      <div class="score-unit">Up from 4.9% SOV baseline</div>
+      <span class="score-trend up">+5.1pp in 6 months</span>
+    </div>
+    <div class="score-card blue">
+      <div class="score-label">Brand Coverage (Q4 2027)</div>
+      <div class="score-value">15<span style="font-size:1.2rem;color:var(--muted)">%+</span></div>
+      <div class="score-unit">Up from 4.9% coverage baseline</div>
+      <span class="score-trend up">From +26% growth trend</span>
+    </div>
+    <div class="score-card blue">
+      <div class="score-label">GSC Avg Position (Q2 2027)</div>
+      <div class="score-value">&lt;12</div>
+      <div class="score-unit">Down from 18.3 current avg</div>
+      <span class="score-trend up">Page 1 for core B2B terms</span>
+    </div>
+    <div class="score-card blue">
+      <div class="score-label">Otterly Brand Rank (Q4 2027)</div>
+      <div class="score-value">#2</div>
+      <div class="score-unit">Up from #5 of 10 today</div>
+      <span class="score-trend up">Only B2B brand in top 3</span>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:2rem">
+    <div class="callout-label">Strategic Priority</div>
+    <p>Zerene's greatest GEO advantage is its positioning at the intersection of four attributes no competitor fully owns: <strong>natural fragrance · IFRA-compliant · luxury executive gifting · KSA/GCC B2B procurement</strong>. The entire AI citation strategy should be built to reinforce this 4-way positioning in every content asset, every schema tag, and every 3rd-party mention. When AI engines learn this combination = Zerene, the citation loop becomes self-reinforcing.</p>
+  </div>
+</div>
+</div>
+
+<footer>
+  <p style="margin-bottom:0.5rem">Zerene GEO Report — AI Visibility Audit & Strategy · December 2026</p>
+  <p>Prepared for <a href="https://zerene.com">zerene.com</a> · B2B Fragrance & Executive Gifting · KSA · UAE · GCC</p>
+  <p style="margin-top:0.5rem;font-size:0.7rem;color:#555">Primary CTA: <a href="https://zerene.com/pages/partnerships">zerene.com/pages/partnerships</a></p>
+</footer>
+
+</body>
+</html>
